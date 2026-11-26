@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'admin/_formulario.html' import formulario %}
+
+{% block contenido %}
+<section class="panel">
+    <h2>Editar personaje: {{ personaje.nombre }}</h2>
+    {{ formulario(personaje, categorias, url_for('editar_personaje', id_personaje=personaje.id_personaje), 'Guardar cambios', false, errores, error_config) }}
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<section class="panel panel-login">
+    <h2>Iniciar sesión</h2>
+    <p class="nota">Acceso exclusivo para administración del panel. No hay registro de usuarios.</p>
+
+    {% if errores %}
+        <div class="aviso-error">
+            <ul>
+                {% for error in errores %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="campo ancho">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" value="{{ usuario }}"
+                   autocomplete="username" autofocus>
+        </div>
+
+        <div class="campo ancho">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena"
+                   autocomplete="current-password">
+        </div>
+
+        <div class="acciones ancho">
+            <button class="boton" type="submit">Ingresar al panel</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

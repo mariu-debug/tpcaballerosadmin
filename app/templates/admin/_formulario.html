@@ -1,0 +1,77 @@
+{# Formulario compartido por el alta y la edición de personajes. #}
+
+{% macro campo_texto(nombre, etiqueta, valor, ancho=false, inputmode='text') %}
+<div class="campo{% if ancho %} ancho{% endif %}">
+    <label for="{{ nombre }}">{{ etiqueta }}</label>
+    <input type="text" id="{{ nombre }}" name="{{ nombre }}"
+           value="{{ valor }}" inputmode="{{ inputmode }}" autocomplete="off">
+</div>
+{% endmacro %}
+
+{% macro formulario(personaje, categorias, action, texto_boton, imagen_obligatoria, errores, error_config) %}
+    {% if error_config %}
+        <div class="aviso-error">{{ error_config }}</div>
+    {% endif %}
+
+    {% if errores %}
+        <div class="aviso-error">
+            <strong>Revisá estos datos:</strong>
+            <ul>
+                {% for error in errores %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+            {% if imagen_obligatoria %}
+                <p>La imagen debe volver a seleccionarse después de un error.</p>
+            {% else %}
+                <p>Si habías elegido una imagen nueva, volvé a seleccionarla.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ action }}" enctype="multipart/form-data" class="formulario">
+        {{ campo_texto('nombre', 'Nombre', personaje.nombre if personaje else '') }}
+
+        <div class="campo">
+            <label for="id_categoria">Categoría</label>
+            <select id="id_categoria" name="id_categoria">
+                <option value="">Seleccioná una categoría</option>
+                {% for categoria in categorias %}
+                    <option value="{{ categoria.id_categoria }}"
+                            {% if personaje and (personaje.id_categoria|string) == (categoria.id_categoria|string) %}selected{% endif %}>
+                        {{ categoria.nombre_categoria }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {{ campo_texto('fecha_nacimiento', 'Fecha de nacimiento', personaje.fecha_nacimiento if personaje else '') }}
+        {{ campo_texto('lugar_nacimiento', 'Lugar de nacimiento', personaje.lugar_nacimiento if personaje else '') }}
+        {{ campo_texto('genero', 'Género', personaje.genero if personaje else '') }}
+        {{ campo_texto('edad', 'Edad', personaje.edad if personaje else '', inputmode='numeric') }}
+        {{ campo_texto('peso', 'Peso', personaje.peso if personaje else '', inputmode='decimal') }}
+        {{ campo_texto('altura', 'Altura', personaje.altura if personaje else '', inputmode='decimal') }}
+        {{ campo_texto('maestro', 'Maestro', personaje.maestro if personaje else '') }}
+        {{ campo_texto('constelacion', 'Constelación', personaje.constelacion if personaje else '') }}
+        {{ campo_texto('armadura', 'Armadura', personaje.armadura if personaje else '') }}
+
+        <div class="campo ancho">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion">{{ personaje.descripcion if personaje else '' }}</textarea>
+        </div>
+
+        <div class="campo ancho">
+            <label for="imagen">Imagen</label>
+            <input type="file" id="imagen" name="imagen"
+                   accept=".jpg,.jpeg,.png,.webp">
+            {% if imagen_obligatoria %}
+                <span class="nota">JPG, JPEG, PNG o WEBP · máximo 5 MB.</span>
+            {% else %}
+                <span class="nota">Opcional: si no elegís otra, se mantiene la imagen actual (JPG, JPEG, PNG o WEBP · máximo 5 MB).</span>
+            {% endif %}
+        </div>
+
+        <div class="acciones ancho">
+            <button class="boton" type="submit">{{ texto_boton }}</button>
+            <a class="boton boton-secundario" href="{{ url_for('listado_personajes') }}">Cancelar</a>
+        </div>
+    </form>
+{% endmacro %}

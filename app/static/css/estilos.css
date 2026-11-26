@@ -1,0 +1,243 @@
+/* CSSsimple: Flexbox y medidas en píxeles, sin Bootstrap. */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #f4f6f8;
+    color: #222222;
+}
+
+.contenedor {
+    width: 980px;
+    max-width: 96%;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.cabecera {
+    background: #1f2d3d;
+    color: #ffffff;
+}
+
+.cabecera h1 {
+    font-size: 20px;
+    margin: 0;
+    padding: 14px 0 6px 0;
+}
+
+.navegacion {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 12px;
+}
+
+.navegacion a {
+    color: #cfe3ff;
+    text-decoration: none;
+}
+
+.formulario-sesion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.usuario-sesion { color: #ffffff; font-weight: bold; }
+
+.boton-enlace {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #cfe3ff;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.fila-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.boton {
+    display: inline-block;
+    background: #2d6cdf;
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton-secundario { background: #6b7785; }
+.boton-peligro { background: #c0392b; }
+/* Editar en amarillo: se usa texto oscuro para que se lea bien. */
+.boton-editar { background: #f1c40f; color: #222222; }
+
+.acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Listado en tarjetas: todos los datos y los botones se ven sin scroll horizontal. */
+.lista-personajes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-personaje {
+    display: flex;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid #dce2e8;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.tarjeta-imagen {
+    width: 96px;
+    flex-shrink: 0;
+}
+
+.miniatura-grande {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+}
+
+.tarjeta-datos {
+    flex: 1;
+    min-width: 0;
+}
+
+.tarjeta-datos h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+}
+
+.datos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+
+.dato {
+    width: 190px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.dato span {
+    display: block;
+    color: #5a6472;
+    font-size: 12px;
+}
+
+.dato strong { font-weight: normal; }
+.dato.descripcion { width: 100%; }
+
+.tarjeta-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.tarjeta-acciones .boton {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Formulario con Flexbox: dos campos por fila y medidas en píxeles. */
+.formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 48%;
+    margin-bottom: 12px;
+}
+
+.campo.ancho,
+.acciones.ancho {
+    width: 100%;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input[type="text"],
+.campo select,
+.campo textarea {
+    width: 100%;
+    max-width: 520px;
+    padding: 8px;
+    border: 1px solid #c7ced6;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.campo textarea { min-height: 110px; }
+
+.aviso-exito,
+.aviso-error {
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.aviso-exito {
+    background: #e6f4ea;
+    border: 1px solid #b7e1c1;
+}
+
+.aviso-error {
+    background: #fdecea;
+    border: 1px solid #f5c2c0;
+}
+
+.aviso-error ul {
+    margin: 6px 0;
+    padding-left: 20px;
+}
+
+.nota { color: #5a6472; font-size: 13px; }
+.vacio { padding: 20px 0; color: #5a6472; }
+
+.campo input[type="file"] { padding: 6px 0; font-size: 14px; }
+
+.panel-login { width: 420px; max-width: 100%; }
+

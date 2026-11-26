@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} - Panel administrativo Caballeros del Zodiaco</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor">
+            <h1>Panel administrativo · Caballeros del Zodiaco</h1>
+            <nav class="navegacion">
+                <a href="{{ url_for('listado_personajes') }}">Listado de personajes</a>
+                <a href="{{ url_for('nuevo_personaje') }}">Nuevo personaje</a>
+                {% if session.usuario %}
+                    <form method="post" action="{{ url_for('logout') }}" class="formulario-sesion">
+                        <span class="usuario-sesion">{{ session.usuario }}</span>
+                        <button class="boton-enlace" type="submit">Cerrar sesión</button>
+                    </form>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        {# Mensajes de confirmación y errores generales #}
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="{{ 'aviso-exito' if categoria == 'exito' else 'aviso-error' }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

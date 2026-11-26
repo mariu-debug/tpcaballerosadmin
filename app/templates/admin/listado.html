@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<section class="panel">
+    <div class="fila-superior">
+        <h2>Listado de personajes</h2>
+        <a class="boton" href="{{ url_for('nuevo_personaje') }}">Nuevo personaje</a>
+    </div>
+
+    {% if personajes %}
+        <div class="lista-personajes">
+            {% for personaje in personajes %}
+                <article class="tarjeta-personaje">
+                    <div class="tarjeta-imagen">
+                        {% if personaje.imagen_ruta %}
+                            <img class="miniatura-grande"
+                                 src="{{ url_for('servir_imagen', ruta=personaje.imagen_ruta) }}"
+                                 alt="Imagen de {{ personaje.nombre }}">
+                        {% else %}
+                            <span class="nota">Sin imagen</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="tarjeta-datos">
+                        <h3>{{ personaje.nombre }}</h3>
+
+                        <div class="datos-grid">
+                            <div class="dato">
+                                <span>Categoría</span>
+                                <strong>{{ personaje.nombre_categoria or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Fecha de nacimiento</span>
+                                <strong>{{ personaje.fecha_nacimiento or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Lugar de nacimiento</span>
+                                <strong>{{ personaje.lugar_nacimiento or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Género</span>
+                                <strong>{{ personaje.genero or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Edad</span>
+                                <strong>{{ personaje.edad if personaje.edad is not none else '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Peso</span>
+                                <strong>{{ personaje.peso if personaje.peso is not none else '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Altura</span>
+                                <strong>{{ personaje.altura if personaje.altura is not none else '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Maestro</span>
+                                <strong>{{ personaje.maestro or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Constelación</span>
+                                <strong>{{ personaje.constelacion or '—' }}</strong>
+                            </div>
+                            <div class="dato">
+                                <span>Armadura</span>
+                                <strong>{{ personaje.armadura or '—' }}</strong>
+                            </div>
+                            <div class="dato descripcion">
+                                <span>Descripción</span>
+                                <strong>{{ personaje.descripcion or '—' }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-acciones">
+                        <a class="boton boton-editar" href="{{ url_for('editar_personaje', id_personaje=personaje.id_personaje) }}">Editar</a>
+                        <a class="boton boton-peligro" href="{{ url_for('eliminar_personaje', id_personaje=personaje.id_personaje) }}">Eliminar</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vacio">
+            No hay personajes cargados todavía. Usá el botón “Nuevo personaje” para cargar el primero.
+        </p>
+    {% endif %}
+</section>
+{% endblock %}

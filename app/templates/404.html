@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<section class="panel">
+    <h2>Error 404 · Página no encontrada</h2>
+    <p>La página que buscás no existe en este panel.</p>
+    <p><a href="{{ url_for('listado_personajes') }}">Volver al listado de personajes</a></p>
+</section>
+{% endblock %}

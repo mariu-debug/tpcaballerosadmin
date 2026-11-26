@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<section class="panel">
+    <h2>Eliminar personaje</h2>
+    <p>¿Seguro que querés eliminar a <strong>{{ personaje.nombre }}</strong>?</p>
+    <p class="nota">Se borrará el registro de MySQL y su imagen de la carpeta compartida. Esta acción no se puede deshacer.</p>
+
+    <form method="post" action="{{ url_for('eliminar_personaje', id_personaje=personaje.id_personaje) }}">
+        <div class="acciones">
+            <button class="boton boton-peligro" type="submit">Eliminar personaje</button>
+            <a class="boton boton-secundario" href="{{ url_for('listado_personajes') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
